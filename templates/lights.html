@@ -22,20 +22,25 @@
     <h2 class="main__title">Selezionare il numero di lampade presenti in casa:</h2>
     <ul class="list" id="list">
       <li class="list__item">
-        <a href={{size + "/3" }}>
+        <a href="{{size + '/3'}}">
           <img class="item__img" src="../static/img/light.svg" alt="light">
           <span>2-4 lampadine</span></a>
       </li>
-      <!--Consegna #2 -->
+      <!-- Consegna #2 -->
       <li class="list__item">
-        <a href="{{Impostare un percorso con un coefficiente di 7}}"> 
+        <a href="{{size + '/7'}}">
           <img class="item__img" src="../static/img/light.svg" alt="light">
           <span>4-6 lampadine</span></a>
       </li>
       <li class="list__item">
-        <a href="{{Impostare un percorso con un coefficiente di 10}}">
+        <a href="{{size + '/10'}}">
           <img class="item__img" src="../static/img/light.svg" alt="light">
           <span>8+ lampadine</span></a>
+      </li>
+      <li class="list__item">
+        <a href="{{size + '/1'}}">
+          <img class="item__img" src="../static/img/planet_good.svg" alt="eco">
+          <span>La nostra eco-build</span></a>
       </li>
     </ul>
     {% endblock %}
