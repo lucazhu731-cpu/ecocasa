@@ -9,6 +9,15 @@
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
   <link rel="stylesheet" href="../../static/css/style.css"> 
   <title>Calcolatore di efficienza energetica per smart home</title>
+  <style>
+    .rifai-box { text-align: center; margin: 30px 0; }
+    .rifai {
+      display: inline-block; padding: 14px 28px; border-radius: 10px;
+      background: #3e9b4f; color: #fff; text-decoration: none;
+      font-size: 18px; font-weight: 600;
+    }
+    .rifai:hover { background: #2f7d3f; }
+  </style>
 </head>
 <body>
   <header class="header">
@@ -25,7 +34,7 @@
         <img class="rez__img" src="../../static/img/planet_good.svg" alt="">
         <span>Il tuo risultato: {{result}} kWh</span>
         <span>La tua casa è notevolmente efficiente quando si tratta di consumo energetico!</span>
-        {%elif result >= 151 and result < 300%}
+        {%elif result > 150 and result < 300%}
         <img class="rez__img" src="../../static/img/planet_medium.svg" alt="">
         <span>Il tuo risultato: {{result}} kWh</span>
         <span>L'efficienza energetica della tua casa è nella media!</span>
@@ -34,6 +43,9 @@
         <span>Il tuo risultato: {{result}} kWh</span>
         <span>L'efficienza energetica della tua casa è inferiore alla media!</span>
         {%endif%}
+    </div>
+    <div class="rifai-box">
+      <a class="rifai" href="/">Fai un altro calcolo</a>
     </div>
     {% endblock %}
   </main>
