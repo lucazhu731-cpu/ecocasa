@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../static/css/style.css">
+  <title>Benvenuto - Calcolatore di efficienza energetica</title>
+  <style>
+    .scelte { max-width: 520px; margin: 50px auto; padding: 0 16px; display: flex; flex-direction: column; gap: 16px; text-align: center; }
+    .scelte p { font-size: 18px; }
+    .grande { display: block; padding: 18px; font-size: 20px; font-weight: 600; text-decoration: none;
+              border-radius: 12px; background: #3e9b4f; color: #fff; }
+    .grande:hover { background: #2f7d3f; }
+    .grande.sec { background: #fff; color: #2f7d3f; border: 3px solid #3e9b4f; }
+    .grande.sec:hover { background: #e3f5e6; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header__text">
+      <h1>Calcola l'efficienza energetica della tua casa!</h1>
+      <p>Prendi l'iniziativa e risolvi il problema del consumo eccessivo di energia.</p>
+    </div>
+  </header>
+  <main>
+    <div class="scelte">
+      <p>Per iniziare, accedi oppure crea un account.</p>
+      <a class="grande" href="/accedi">Accedi</a>
+      <a class="grande sec" href="/registrati">Crea account</a>
+    </div>
+  </main>
+</body>
+</html>
