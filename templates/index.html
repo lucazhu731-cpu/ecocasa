@@ -9,12 +9,29 @@
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
   <link rel="stylesheet" href="../static/css/style.css">
   <title>Calcolatore di efficienza energetica per smart home</title>
+  <style>
+    .signin {
+      display: block;
+      width: fit-content;
+      margin: 14px 0 0 auto;
+      padding: 10px 22px;
+      background: #2f7d3f;
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .signin:hover { background: #3e9b4f; }
+  </style>
 </head>
 <body>
   <header class="header">
     <div class="header__text">
       <h1>Calcola l'efficienza energetica della tua casa!</h1>
       <p>Prendi l'iniziativa e risolvi il problema del consumo eccessivo di energia.</p>
+      {% if not utente %}
+      <a class="signin" href="/registrati">Registrati</a>
+      {% endif %}
     </div>
   </header>
   <main>
@@ -23,20 +40,19 @@
     <ul class="list">
       <li class="list__item">
         <a href="/1">
-        <img class="item__img" src="../static/img/home.svg" alt="home">
-        <span>Casa piccola</span></a>
+          <img class="item__img" src="../static/img/home.svg" alt="home">
+          <span>Casa piccola</span></a>
       </li>
       <!-- Consegna #1 -->
       <li class="list__item">
         <a href="/2">
-        <img class="item__img" src="../static/img/home.svg" alt="home">
-        <span><!--Aggiungere il testo per l'opzione di una casa di medie dimensioni--></span></a>
+          <img class="item__img" src="../static/img/home.svg" alt="home">
+          <span>Casa media</span></a>
       </li>
       <li class="list__item">
         <a href="/3">
-        <img class="item__img" src="../static/img/home.svg" alt="home">
-        <span><!--Aggiungere il testo per l'opzione di una casa di grandi dimensioni--></span></a>
-      <!--  -->
+          <img class="item__img" src="../static/img/home.svg" alt="home">
+          <span>Casa grande</span></a>
       </li>
     </ul>
     {% endblock %}
