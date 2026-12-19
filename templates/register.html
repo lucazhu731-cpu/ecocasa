@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../static/css/style.css">
+  <title>Registrati - Calcolatore di efficienza energetica</title>
+  <style>
+    .form { max-width: 520px; margin: 30px auto; padding: 0 16px; display: flex; flex-direction: column; gap: 12px; }
+    .form label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+    .form input, .form select { padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 8px; }
+    .form .inline { flex-direction: row; align-items: center; gap: 8px; font-weight: 400; }
+    .form .inline input { width: auto; }
+    .form button { padding: 12px; font-size: 16px; border: 0; border-radius: 8px; background: #3e9b4f; color: #fff; cursor: pointer; }
+    .continua { position: fixed; left: 20px; bottom: 20px; padding: 12px 24px; background: #3e9b4f; color: #fff; border-radius: 8px; text-decoration: none; font-size: 16px; font-weight: 600; }
+    .msg { padding: 10px; border-radius: 8px; }
+    .ok { background: #e3f5e6; } .err { background: #fde4e4; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header__text">
+      <h1>Registrati</h1>
+      <p>Crea il tuo account: ti mandiamo un'email di benvenuto.</p>
+    </div>
+  </header>
+  <main>
+    {% if successo %}
+    <div class="form">
+      {% for m in messaggi %}
+        <div class="msg {{ m[0] }}">{{ m[1] }}</div>
+      {% endfor %}
+      <p>Il tuo codice fiscale: <strong>{{ dati.get('cf', '') }}</strong></p>
+    </div>
+    <a class="continua" href="/">Continua</a>
+    {% else %}
+    <form class="form" method="post" action="/registrati">
+      {% for m in messaggi %}
+        <div class="msg {{ m[0] }}">{{ m[1] }}</div>
+      {% endfor %}
+
+      <label>Nome
+        <input name="nome" required value="{{ dati.get('nome', '') }}">
+      </label>
+      <label>Cognome
+        <input name="cognome" required value="{{ dati.get('cognome', '') }}">
+      </label>
+      <label>Email
+        <input name="email" type="email" required value="{{ dati.get('email', '') }}">
+      </label>
+
+      <label>Password (almeno 8 caratteri)
+        <input name="password" type="password" minlength="8" required>
+      </label>
+      <label>Ripeti la password
+        <input name="password2" type="password" minlength="8" required>
+      </label>
+
+      <label>Codice fiscale (è scritto sulla tessera sanitaria)
+        <input name="cf" id="cf" maxlength="16" value="{{ dati.get('cf', '') }}" style="text-transform: uppercase">
+      </label>
+      <label class="inline">
+        <input type="checkbox" name="calcola" id="calcola" {% if dati.get('calcola') %}checked{% endif %}>
+        Non lo so, calcolalo
+      </label>
+
+      <div id="campi-calcolo" style="display:none; flex-direction:column; gap:12px;">
+        <label>Data di nascita
+          <input name="nascita" type="date" value="{{ dati.get('nascita', '') }}">
+        </label>
+        <label>Sesso
+          <select name="sesso">
+            <option value="M" {% if dati.get('sesso') == 'M' %}selected{% endif %}>Maschio</option>
+            <option value="F" {% if dati.get('sesso') == 'F' %}selected{% endif %}>Femmina</option>
+          </select>
+        </label>
+        <label>Comune di nascita
+          <select name="comune">
+            {% for nome_comune in comuni %}
+              <option value="{{ nome_comune }}" {% if dati.get('comune') == nome_comune %}selected{% endif %}>{{ nome_comune }}</option>
+            {% endfor %}
+            <option value="altro" {% if dati.get('comune') == 'altro' %}selected{% endif %}>Altro (inserisco il codice)</option>
+          </select>
+        </label>
+        <label>Codice del comune (solo se hai scelto "Altro", es. L407)
+          <input name="codice_comune" maxlength="4" value="{{ dati.get('codice_comune', '') }}" style="text-transform: uppercase">
+        </label>
+      </div>
+
+      <button type="submit">Invia</button>
+    </form>
+    {% endif %}
+  </main>
+  <script>
+    const box = document.getElementById('calcola');
+    const campi = document.getElementById('campi-calcolo');
+    function aggiorna() { campi.style.display = box.checked ? 'flex' : 'none'; }
+    box.addEventListener('change', aggiorna);
+    aggiorna();
+  </script>
+</body>
+</html>
