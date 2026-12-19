@@ -1,0 +1,7 @@
+# Dati e segreti: non vanno su GitHub
+ecocasa.db
+avvia.sh
+*.zip
+__pycache__/
+.venv/
+.DS_Store
