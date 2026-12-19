@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../static/css/style.css">
+  <title>Accedi - Calcolatore di efficienza energetica</title>
+  <style>
+    .form { max-width: 520px; margin: 30px auto; padding: 0 16px; display: flex; flex-direction: column; gap: 12px; }
+    .form label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+    .form input { padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 8px; }
+    .form button { padding: 12px; font-size: 16px; border: 0; border-radius: 8px; background: #3e9b4f; color: #fff; cursor: pointer; }
+    .msg { padding: 10px; border-radius: 8px; background: #fde4e4; }
+    .msg.ok { background: #e3f5e6; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header__text">
+      <h1>Accedi</h1>
+      <p>Inserisci la tua email e la tua password.</p>
+    </div>
+  </header>
+  <main>
+    <form class="form" method="post" action="/accedi">
+      {% if errore %}<div class="msg">{{ errore }}</div>{% endif %}
+      {% if info %}<div class="msg ok">{{ info }}</div>{% endif %}
+      <label>Email
+        <input name="email" type="email" required>
+      </label>
+      <label>Password
+        <input name="password" type="password" required>
+      </label>
+      <button type="submit">Accedi</button>
+      <p><a href="/password-dimenticata">Password dimenticata?</a></p>
+      <p>Non hai un account? <a href="/registrati">Crea account</a></p>
+    </form>
+  </main>
+</body>
+</html>
