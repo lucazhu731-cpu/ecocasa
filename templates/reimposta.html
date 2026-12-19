@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../static/css/style.css">
+  <title>Nuova password - Calcolatore di efficienza energetica</title>
+  <style>
+    .form { max-width: 520px; margin: 30px auto; padding: 0 16px; display: flex; flex-direction: column; gap: 12px; }
+    .form label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+    .form input { padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 8px; }
+    .form button { padding: 12px; font-size: 16px; border: 0; border-radius: 8px; background: #3e9b4f; color: #fff; cursor: pointer; }
+    .msg { padding: 10px; border-radius: 8px; background: #fde4e4; }
+    .msg.ok { background: #e3f5e6; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header__text">
+      <h1>Nuova password</h1>
+      <p>Scegli una nuova password</p>
+    </div>
+  </header>
+  <main>
+    {% if valido %}
+    <form class="form" method="post">
+      {% if errore %}<div class="msg">{{ errore }}</div>{% endif %}
+      <label>Nuova password (almeno 8 caratteri)
+        <input name="password" type="password" minlength="8" required>
+      </label>
+      <label>Ripeti la nuova password
+        <input name="password2" type="password" minlength="8" required>
+      </label>
+      <button type="submit">Salva la password</button>
+    </form>
+    {% else %}
+    <div class="form">
+      <div class="msg">Il link non è valido o è scaduto.</div>
+      <p><a href="/password-dimenticata">Chiedi un nuovo link</a></p>
+    </div>
+    {% endif %}
+  </main>
+</body>
+</html>
